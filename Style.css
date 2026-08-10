@@ -5,7 +5,7 @@
    value in one place and the whole site updates.
    ========================================================================== */
 :root {
-  --paper:        #F5F5F2;   /* page background — cool off-white, like drafting paper */
+  --paper:        #F5F5F3;   /* page background — cool off-white, like drafting paper */
   --paper-line:   #D8DAD5;   /* faint grid/hairline color on the paper */
   --ink:          #1B1D1F;   /* primary text — near-black graphite */
   --graphite:     #5B6066;   /* secondary text */
