@@ -1,0 +1,467 @@
+/* ==========================================================================
+   1. DESIGN TOKENS
+   CSS custom properties ("variables"). Defining colors, fonts, and spacing
+   once here means every other rule just references a name — change the
+   value in one place and the whole site updates.
+   ========================================================================== */
+:root {
+  --paper:        #F5F5F2;   /* page background — cool off-white, like drafting paper */
+  --paper-line:   #D8DAD5;   /* faint grid/hairline color on the paper */
+  --ink:          #1B1D1F;   /* primary text — near-black graphite */
+  --graphite:     #5B6066;   /* secondary text */
+  --line:         #C9CCC9;   /* hairline rules / borders */
+  --accent:       #E8590C;   /* safety orange — the one accent color, used sparingly */
+  --accent-tint:  #FBE2D3;   /* pale tint of the accent, for subtle backgrounds */
+  --surface:      #FFFFFF;   /* card backgrounds */
+
+  --font-display: 'IBM Plex Mono', monospace;
+  --font-body:    'IBM Plex Sans', sans-serif;
+
+  --max-width: 1080px;
+  --gap: 1.5rem;
+}
+
+/* ==========================================================================
+   2. RESET
+   Browsers ship with inconsistent default spacing/sizing. This block zeroes
+   that out so our own CSS is the only thing controlling layout.
+   ========================================================================== */
+* {
+  box-sizing: border-box;   /* padding/border are included in an element's width, not added on top */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* clicking a nav link glides to the section instead of jumping */
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+
+/* Utility: reused on every <section> to keep content a consistent width and
+   centered, no matter how wide the browser window is. */
+.hero__content,
+.about,
+.projects,
+.skills,
+.contact {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ==========================================================================
+   3. TOP BAR
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(245, 245, 242, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__title { display: flex; flex-direction: column; line-height: 1.2; }
+.topbar__label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--graphite);
+}
+.topbar__value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 1.75rem;
+}
+.nav__link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav__link:hover,
+.nav__link.active {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* Hamburger button — hidden on desktop, shown on mobile (see media query) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.nav__toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faint graph-paper grid behind the hero text — nods to drafting paper
+   without being a literal blueprint. Pure CSS, no image file needed. */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  opacity: 0.6;
+}
+
+.hero__content {
+  position: relative;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero__tagline {
+  max-width: 42ch;
+  font-size: 1.15rem;
+  color: var(--graphite);
+  margin-bottom: 2rem;
+}
+
+.hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--ink);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn--primary { background: var(--ink); color: var(--paper); }
+.btn--primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ==========================================================================
+   5. DIVIDER — a "dimension line" between sections, styled like the
+   measurement lines on a technical drawing, labeled like a sheet number.
+   ========================================================================== */
+.divider {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 1px;
+  background: var(--line);
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--line);
+}
+.divider::before { left: 1.5rem; }
+.divider::after { right: 1.5rem; }
+.divider[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  background: var(--paper);
+  padding: 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+}
+
+/* ==========================================================================
+   6. ABOUT
+   ========================================================================== */
+.about {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about__portrait {
+  aspect-ratio: 1 / 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  position: relative;
+}
+/* Corner ticks, echoing datum marks on a technical drawing */
+.about__portrait::before,
+.about__portrait::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+}
+.about__portrait::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.about__portrait::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.about h2 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+.about p { color: var(--graphite); max-width: 60ch; margin-bottom: 1.5rem; }
+
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+.about__facts li {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.about__facts span {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   7. PROJECTS
+   ========================================================================== */
+.projects h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+.section-intro { color: var(--graphite); margin-bottom: 2rem; }
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.filter {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--graphite);
+  transition: all 0.15s ease;
+}
+.filter:hover { border-color: var(--ink); color: var(--ink); }
+.filter.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--gap);
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(27, 29, 31, 0.08);
+}
+
+.project-card__media {
+  aspect-ratio: 16 / 10;
+  background:
+    repeating-linear-gradient(45deg, var(--paper-line) 0, var(--paper-line) 1px, transparent 1px, transparent 12px),
+    var(--paper);
+  border-bottom: 1px solid var(--line);
+  /* Replace with: <img src="project-1.jpg" alt="..."> inside project-card__media in the HTML */
+}
+
+.project-card__body { padding: 1.25rem; }
+.project-card__tag {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.project-card__body h3 { font-size: 1.1rem; margin: 0.5rem 0; }
+.project-card__body p { color: var(--graphite); font-size: 0.92rem; margin-bottom: 1rem; }
+.project-card__link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+}
+
+/* Hidden state used by script.js when a filter excludes a card */
+.project-card.is-hidden { display: none; }
+
+/* ==========================================================================
+   8. SKILLS
+   ========================================================================== */
+.skills h2 { font-size: 1.75rem; margin-bottom: 2rem; }
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+}
+.skill-group h3 {
+  font-size: 0.95rem;
+  color: var(--graphite);
+  margin-bottom: 1rem;
+}
+
+.skill-bars li {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+.skill-bars__bar {
+  height: 6px;
+  background: var(--paper-line);
+  position: relative;
+}
+.skill-bars__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  width: 0;                              /* animated to full value on scroll — see script.js */
+  transition: width 1s ease;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tags li {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.75rem;
+  color: var(--graphite);
+}
+
+/* ==========================================================================
+   9. CONTACT
+   ========================================================================== */
+.contact h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+.contact__row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+
+/* ==========================================================================
+   10. TITLE BLOCK FOOTER
+   The signature element: a literal engineering-drawing title block, reused
+   as the site footer.
+   ========================================================================== */
+.titleblock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 2fr;
+  border-top: 2px solid var(--ink);
+}
+.titleblock__cell {
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.titleblock__cell:last-child { border-right: none; }
+.titleblock__cell span {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+}
+.titleblock__cell {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE — mobile layout
+   ========================================================================== */
+@media (max-width: 720px) {
+  .nav__toggle { display: flex; }
+
+  .nav__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+    display: none;                 /* toggled to flex by script.js */
+  }
+  .nav__list.is-open { display: flex; }
+
+  .about { grid-template-columns: 1fr; }
+  .about__portrait { max-width: 200px; }
+
+  .titleblock { grid-template-columns: repeat(2, 1fr); }
+  .titleblock__cell:nth-child(2) { border-right: none; }
+}
+
+/* Respect users who've asked their OS to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

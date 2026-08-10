@@ -1,5 +1,194 @@
-  <!DOCTYPE html>
-  <html>
-    <head><title>My Site</title></head>
-    <body><h1>Hello, World!</h1></body>
-  </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Mechanical Engineering Portfolio</title>
+
+  <!-- Google Fonts: a technical mono for labels/headers, a clean sans for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar__title">
+      <span class="topbar__label">NAME</span>
+      <span class="topbar__value">Your Name</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__list" id="navList">
+        <li><a href="#home" class="nav__link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow">MECHANICAL ENGINEERING &mdash; CLASS OF 2027</p>
+        <h1>Your Name</h1>
+        <p class="hero__tagline">
+          I design, build, and test mechanical systems &mdash; from CAD models
+          to working prototypes.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" data-label="01 / ABOUT"></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="about__portrait" aria-hidden="true">
+        <!-- Swap this div for: <img src="your-photo.jpg" alt="Your Name"> -->
+      </div>
+      <div class="about__text">
+        <h2>About</h2>
+        <p>
+          I'm a mechanical engineering student at <strong>Your University</strong>,
+          focused on <strong>your interest area</strong> (e.g. robotics, thermal
+          systems, manufacturing). I like taking a problem from a rough sketch to
+          a tested prototype &mdash; comfortable across hand calculations, CAD,
+          simulation, and the machine shop.
+        </p>
+        <ul class="about__facts">
+          <li><span>University</span>Your University</li>
+          <li><span>Expected Grad</span>May 2027</li>
+          <li><span>Focus</span>Your focus area</li>
+          <li><span>Location</span>City, State</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider" data-label="02 / PROJECTS"></div>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <p class="section-intro">A selection of coursework, personal builds, and team projects.</p>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="cad">CAD</button>
+        <button class="filter" data-filter="analysis">Analysis</button>
+        <button class="filter" data-filter="fabrication">Fabrication</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card" data-tags="cad fabrication">
+          <div class="project-card__media" aria-hidden="true"></div>
+          <div class="project-card__body">
+            <span class="project-card__tag">CAD &middot; Fabrication</span>
+            <h3>Project Title One</h3>
+            <p>One or two sentences on what you built, the problem it solved, and the tools you used.</p>
+            <a href="#" class="project-card__link">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-tags="analysis">
+          <div class="project-card__media" aria-hidden="true"></div>
+          <div class="project-card__body">
+            <span class="project-card__tag">Analysis</span>
+            <h3>Project Title Two</h3>
+            <p>Short description here. Mention any FEA, thermal, or dynamic analysis you performed.</p>
+            <a href="#" class="project-card__link">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-tags="cad">
+          <div class="project-card__media" aria-hidden="true"></div>
+          <div class="project-card__body">
+            <span class="project-card__tag">CAD</span>
+            <h3>Project Title Three</h3>
+            <p>Short description here &mdash; a great spot for a capstone or personal project.</p>
+            <a href="#" class="project-card__link">View Project &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="divider" data-label="03 / SKILLS"></div>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <div class="skills__grid">
+
+        <div class="skill-group">
+          <h3>Design &amp; CAD</h3>
+          <ul class="skill-bars">
+            <li><span class="skill-bars__label">SolidWorks</span><span class="skill-bars__bar"><span style="width:85%"></span></span></li>
+            <li><span class="skill-bars__label">AutoCAD</span><span class="skill-bars__bar"><span style="width:70%"></span></span></li>
+            <li><span class="skill-bars__label">Fusion 360</span><span class="skill-bars__bar"><span style="width:60%"></span></span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Analysis &amp; Programming</h3>
+          <ul class="skill-bars">
+            <li><span class="skill-bars__label">MATLAB</span><span class="skill-bars__bar"><span style="width:75%"></span></span></li>
+            <li><span class="skill-bars__label">Python</span><span class="skill-bars__bar"><span style="width:65%"></span></span></li>
+            <li><span class="skill-bars__label">ANSYS</span><span class="skill-bars__bar"><span style="width:50%"></span></span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Fabrication</h3>
+          <ul class="skill-tags">
+            <li>Manual Mill</li>
+            <li>CNC</li>
+            <li>3D Printing</li>
+            <li>Welding</li>
+            <li>Sheet Metal</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider" data-label="04 / CONTACT"></div>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact">
+      <h2>Let's Talk</h2>
+      <p class="section-intro">Open to internships, co-ops, and research opportunities.</p>
+      <div class="contact__row">
+        <a href="mailto:you@example.com" class="btn btn--primary">you@example.com</a>
+        <a href="https://linkedin.com/in/yourname" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/yourusername" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume.pdf" class="btn btn--ghost" download>Download Resume</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TITLE BLOCK FOOTER ============ -->
+  <footer class="titleblock">
+    <div class="titleblock__cell"><span>DRAWN BY</span>Your Name</div>
+    <div class="titleblock__cell"><span>DATE</span><span id="tbDate"></span></div>
+    <div class="titleblock__cell"><span>SCALE</span>NTS</div>
+    <div class="titleblock__cell"><span>SHEET</span>1 OF 1</div>
+    <div class="titleblock__cell titleblock__cell--wide"><span>TITLE</span>Personal Portfolio</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
